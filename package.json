@@ -2,9 +2,10 @@
   "name": "barkoff-website",
   "private": true,
   "type": "module",
-  "scripts": {
-    "build": "node build.mjs",
-    "icons": "node tools/make-icons.mjs",
-    "serve": "node build.mjs && node tools/serve.mjs"
-  }
+"scripts": {
+  "build": "node build.mjs",
+  "start": "node tools/serve.mjs 3000",
+  "icons": "node tools/make-icons.mjs",
+  "serve": "node build.mjs && node tools/serve.mjs"
+}
 }
