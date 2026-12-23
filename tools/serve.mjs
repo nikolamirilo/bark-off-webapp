@@ -69,8 +69,12 @@ createServer(async (req, res) => {
     return;
   }
 
+  // A malformed escape such as /% makes decodeURIComponent throw, which would end the process.
+  let decoded;
+  try { decoded = decodeURIComponent(pathname); } catch { res.writeHead(400).end("Bad request"); return; }
+
   // normalize() collapses any ../ before it can climb out of the project.
-  const rel = normalize(decodeURIComponent(pathname)).replace(/^(\.\.[/\\])+/, "").replace(/^[/\\]+/, "");
+  const rel = normalize(decoded).replace(/^(\.\.[/\\])+/, "").replace(/^[/\\]+/, "");
   let file = join(root, rel);
 
   if (!file.startsWith(root)) { res.writeHead(403).end("Forbidden"); return; }
